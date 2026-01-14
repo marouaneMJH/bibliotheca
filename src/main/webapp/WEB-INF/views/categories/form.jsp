@@ -46,8 +46,8 @@
                         <div class="form-group">
                             <label for="icon" class="form-label">Icon (Optional Emoji)</label>
                             <input type="text" id="icon" name="icon" class="form-input"
-                                value="<c:out value='${category.icon}'/>" placeholder="e.g. A, B, or emoji" maxlength="10"
-                                style="max-width: 100px;">
+                                value="<c:out value='${category.icon}'/>" placeholder="e.g. A, B, or emoji"
+                                maxlength="10" style="max-width: 100px;">
                             <span class="form-hint">Single character or emoji for the category</span>
                         </div>
 

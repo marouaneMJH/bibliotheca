@@ -279,7 +279,8 @@
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h3>Update Inventory</h3>
-                                <button type="button" class="modal-close" onclick="closeInventoryModal()">&times;</button>
+                                <button type="button" class="modal-close"
+                                    onclick="closeInventoryModal()">&times;</button>
                             </div>
                             <form id="inventoryForm" method="post"
                                 action="${pageContext.request.contextPath}/inventory/update">

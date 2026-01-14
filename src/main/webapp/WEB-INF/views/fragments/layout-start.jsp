@@ -46,7 +46,8 @@
                                 <span class="alert-message">
                                     <c:out value="${sessionScope.successMessage}" />
                                 </span>
-                                <button type="button" class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+                                <button type="button" class="alert-close"
+                                    onclick="this.parentElement.remove()">&times;</button>
                             </div>
                             <c:remove var="successMessage" scope="session" />
                         </c:if>
@@ -62,7 +63,8 @@
                                 <span class="alert-message">
                                     <c:out value="${sessionScope.errorMessage}" />
                                 </span>
-                                <button type="button" class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+                                <button type="button" class="alert-close"
+                                    onclick="this.parentElement.remove()">&times;</button>
                             </div>
                             <c:remove var="errorMessage" scope="session" />
                         </c:if>

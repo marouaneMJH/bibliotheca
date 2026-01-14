@@ -1647,7 +1647,7 @@ select.form-control {
         grid-template-columns: 1fr;
         gap: var(--space-6);
     }
-    
+
     .footer-copyright {
         text-align: center;
     }

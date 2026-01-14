@@ -408,14 +408,15 @@
    ============================================ */
 
 .book-detail {
-    display: grid;
-    grid-template-columns: 280px 1fr;
+    display: flex;
+    flex-direction: column;
+    /* grid-template-columns: 280px 1fr; */
     gap: var(--space-8);
 }
 
 @media (max-width: 768px) {
     .book-detail {
-        grid-template-columns: 1fr;
+        /* grid-template-columns: 1fr; */
     }
 }
 

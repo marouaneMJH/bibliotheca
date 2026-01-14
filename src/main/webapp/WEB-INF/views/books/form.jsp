@@ -15,7 +15,7 @@
 
             <div class="form-container">
                 <header class="form-header">
-                    <h1 class="form-title">${isEdit ? '✏️ Edit Book' : '📚 Add New Book'}</h1>
+                    <h1 class="form-title">${isEdit ? 'Edit Book' : 'Add New Book'}</h1>
                     <p class="form-subtitle">
                         ${isEdit ? 'Update the book information below' : 'Fill in the details for your new book'}
                     </p>
@@ -218,7 +218,7 @@
                                     <label class="form-label">Book File (PDF/EPUB)</label>
                                     <c:if test="${not empty book.filePath}">
                                         <div class="current-file">
-                                            <span class="file-icon">📄</span>
+                                            <span class="file-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
                                             <span class="file-info">
                                                 ${book.format.displayName} - ${book.formattedFileSize}
                                             </span>
@@ -253,7 +253,7 @@
                             <div class="form-group">
                                 <label class="form-checkbox">
                                     <input type="checkbox" name="favorite" ${book.favorite ? 'checked' : '' }>
-                                    <span class="checkbox-label">❤️ Mark as favorite</span>
+                                    <span class="checkbox-label">Mark as favorite</span>
                                 </label>
                             </div>
                         </div>
@@ -262,7 +262,7 @@
                     <!-- Submit -->
                     <div class="form-actions">
                         <button type="submit" class="btn btn-primary btn-lg">
-                            ${isEdit ? '💾 Save Changes' : '✨ Create Book'}
+                            ${isEdit ? 'Save Changes' : 'Create Book'}
                         </button>
                         <a href="${pageContext.request.contextPath}/books" class="btn btn-secondary btn-lg">
                             Cancel

@@ -14,7 +14,8 @@
                         <p class="text-secondary m-0">Browse and manage book authors</p>
                     </div>
                     <a href="${pageContext.request.contextPath}/author/new" class="btn btn-primary">
-                        ➕ Add Author
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        Add Author
                     </a>
                 </div>
 
@@ -36,7 +37,7 @@
                 <c:choose>
                     <c:when test="${empty authors}">
                         <div class="empty-state">
-                            <div class="empty-state-icon">✍️</div>
+                        <div class="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
                             <h3 class="empty-state-title">No authors found</h3>
                             <p class="empty-state-text">
                                 <c:choose>

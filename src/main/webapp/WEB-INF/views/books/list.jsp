@@ -61,7 +61,10 @@
         <c:choose>
             <c:when test="${empty books}">
                 <div class="empty-state">
-                    <div class="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+                    <div class="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+                            stroke="var(--navy)" stroke-width="1.5">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                        </svg></div>
                     <h2 class="empty-state-title">No books found</h2>
                     <p class="empty-state-text">
                         <c:choose>
@@ -92,7 +95,12 @@
                                         </c:when>
                                         <c:otherwise>
                                             <div class="book-cover-placeholder">
-                                                <span class="book-cover-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+                                                <span class="book-cover-icon"><svg width="32" height="32"
+                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                        stroke-width="1.5">
+                                                        <path
+                                                            d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                                    </svg></span>
                                             </div>
                                         </c:otherwise>
                                     </c:choose>
@@ -100,7 +108,12 @@
                                     <!-- Badges -->
                                     <div class="book-badges">
                                         <c:if test="${book.favorite}">
-                                            <span class="badge badge-favorite" title="Favorite"><svg width="12" height="12" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                                            <span class="badge badge-favorite" title="Favorite"><svg width="12"
+                                                    height="12" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444"
+                                                    stroke-width="2">
+                                                    <path
+                                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                                </svg></span>
                                         </c:if>
                                         <c:if test="${book.format != null}">
                                             <span class="badge badge-format">${book.format}</span>
@@ -145,7 +158,10 @@
                                 <c:if test="${book.hasDigitalCopy()}">
                                     <a href="${pageContext.request.contextPath}/read/${book.id}"
                                         class="btn btn-sm btn-primary" title="Read">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                        </svg>
                                         Read
                                     </a>
                                 </c:if>
@@ -154,7 +170,12 @@
                                     <button type="submit"
                                         class="btn btn-sm btn-ghost favorite-btn ${book.favorite ? 'is-favorite' : ''}"
                                         title="${book.favorite ? 'Remove from favorites' : 'Add to favorites'}">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="${book.favorite ? '#ef4444' : 'none'}" stroke="${book.favorite ? '#ef4444' : 'currentColor'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24"
+                                            fill="${book.favorite ? '#ef4444' : 'none'}"
+                                            stroke="${book.favorite ? '#ef4444' : 'currentColor'}" stroke-width="2">
+                                            <path
+                                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                                        </svg>
                                     </button>
                                 </form>
                             </div>

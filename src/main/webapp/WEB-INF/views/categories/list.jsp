@@ -13,14 +13,15 @@
                     <p class="text-secondary m-0">Organize your books with hierarchical categories</p>
                 </div>
                 <a href="${pageContext.request.contextPath}/category/new" class="btn btn-primary">
-                    ➕ Add Category
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Add Category
                 </a>
             </div>
 
             <c:choose>
                 <c:when test="${empty rootCategories}">
                     <div class="empty-state">
-                        <div class="empty-state-icon">🗂️</div>
+                        <div class="empty-state-icon"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg></div>
                         <h3 class="empty-state-title">No categories yet</h3>
                         <p class="empty-state-text">
                             Create categories to organize your book collection.
@@ -39,7 +40,7 @@
                                         class="category-tree-link">
                                         <span class="category-tree-name">
                                             <span class="category-tree-icon">
-                                                <c:out value="${not empty category.icon ? category.icon : '📁'}" />
+                                                <c:out value="${not empty category.icon ? category.icon : ''}" />
                                             </span>
                                             <c:out value="${category.name}" />
                                         </span>
@@ -57,7 +58,7 @@
                                                         <span class="category-tree-name">
                                                             <span class="category-tree-icon">
                                                                 <c:out
-                                                                    value="${not empty child.icon ? child.icon : '📂'}" />
+                                                                    value="${not empty child.icon ? child.icon : ''}" />
                                                             </span>
                                                             <c:out value="${child.name}" />
                                                         </span>
@@ -75,7 +76,7 @@
                                                                         <span class="category-tree-name">
                                                                             <span class="category-tree-icon">
                                                                                 <c:out
-                                                                                    value="${not empty grandchild.icon ? grandchild.icon : '📄'}" />
+                                                                                    value="${not empty grandchild.icon ? grandchild.icon : ''}" />
                                                                             </span>
                                                                             <c:out value="${grandchild.name}" />
                                                                         </span>

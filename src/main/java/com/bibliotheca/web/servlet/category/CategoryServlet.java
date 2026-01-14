@@ -8,7 +8,6 @@ import com.bibliotheca.persistence.dao.mock.MockBookDAO;
 import com.bibliotheca.persistence.dao.mock.MockCategoryDAO;
 import com.bibliotheca.web.servlet.BaseServlet;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -21,7 +20,6 @@ import java.util.UUID;
  * Servlet for category management.
  * Handles: /categories, /category/*
  */
-@WebServlet(name = "CategoryServlet", urlPatterns = {"/categories", "/category/*"})
 public class CategoryServlet extends BaseServlet {
     
     private CategoryDAO categoryDAO;

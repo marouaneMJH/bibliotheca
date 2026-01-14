@@ -21,7 +21,7 @@ public class FileStorageServiceImpl implements FileStorageService {
 
     private static final Logger logger = LoggerFactory.getLogger(FileStorageServiceImpl.class);
 
-    private static final String DEFAULT_STORAGE_DIR = "/var/lib/bibliotheca/storage";
+    private static final String DEFAULT_STORAGE_DIR = System.getProperty("java.io.tmpdir") + "/bibliotheca/storage";
     private static final String BOOKS_SUBDIR = "books";
     private static final String COVERS_SUBDIR = "covers";
 

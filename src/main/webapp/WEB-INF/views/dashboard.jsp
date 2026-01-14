@@ -13,7 +13,7 @@
             </head>
 
             <body>
-                <%@ include file="/WEB-INF/views/common/header.jsp" %>
+                <%@ include file="/WEB-INF/views/fragments/header.jsp" %>
 
                     <main class="container">
                         <div class="page-header">
@@ -325,7 +325,7 @@
                         </div>
                     </main>
 
-                    <%@ include file="/WEB-INF/views/common/footer.jsp" %>
+                    <%@ include file="/WEB-INF/views/fragments/footer.jsp" %>
                         <script src="${pageContext.request.contextPath}/static/js/main.js"></script>
             </body>
 

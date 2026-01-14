@@ -114,12 +114,33 @@ public class Book extends BaseEntity {
         return filePath != null && !filePath.isEmpty();
     }
 
+    /**
+     * Alias for EL expression support - EL needs getXxx() or isXxx() format.
+     */
+    public boolean getHasDigitalCopy() {
+        return hasDigitalCopy();
+    }
+
     public boolean hasPhysicalCopy() {
         return physical && physicalQuantity != null && physicalQuantity > 0;
     }
 
+    /**
+     * Alias for EL expression support - EL needs getXxx() or isXxx() format.
+     */
+    public boolean getHasPhysicalCopy() {
+        return hasPhysicalCopy();
+    }
+
     public boolean isOutOfStock() {
         return physical && (physicalQuantity == null || physicalQuantity == 0);
+    }
+
+    /**
+     * Alias for EL expression support.
+     */
+    public boolean getOutOfStock() {
+        return isOutOfStock();
     }
 
     public double getReadingProgress() {
@@ -250,6 +271,13 @@ public class Book extends BaseEntity {
         this.format = format;
     }
 
+    /**
+     * Alias for format to support JSP views using fileType.
+     */
+    public String getFileType() {
+        return format != null ? format.name() : null;
+    }
+
     public String getFilePath() {
         return filePath;
     }
@@ -274,6 +302,13 @@ public class Book extends BaseEntity {
         this.coverImagePath = coverImagePath;
     }
 
+    /**
+     * Alias for coverImagePath to support JSP views using coverPath.
+     */
+    public String getCoverPath() {
+        return coverImagePath;
+    }
+
     public boolean isPhysical() {
         return physical;
     }
@@ -290,12 +325,26 @@ public class Book extends BaseEntity {
         this.physicalQuantity = physicalQuantity;
     }
 
+    /**
+     * Alias for physicalQuantity to support JSP views using copyCount.
+     */
+    public Integer getCopyCount() {
+        return physicalQuantity;
+    }
+
     public String getShelfLocation() {
         return shelfLocation;
     }
 
     public void setShelfLocation(String shelfLocation) {
         this.shelfLocation = shelfLocation;
+    }
+
+    /**
+     * Alias for shelfLocation to support JSP views using physicalLocation.
+     */
+    public String getPhysicalLocation() {
+        return shelfLocation;
     }
 
     public Integer getCurrentPage() {

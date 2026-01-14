@@ -13,7 +13,7 @@
             </head>
 
             <body>
-                <%@ include file="/WEB-INF/views/common/header.jsp" %>
+                <%@ include file="/WEB-INF/views/fragments/header.jsp" %>
 
                     <main class="container">
                         <nav class="breadcrumb">
@@ -190,7 +190,7 @@
                         </div>
                     </div>
 
-                    <%@ include file="/WEB-INF/views/common/footer.jsp" %>
+                    <%@ include file="/WEB-INF/views/fragments/footer.jsp" %>
                         <script src="${pageContext.request.contextPath}/static/js/main.js"></script>
                         <script>
                             function openInventoryModal(bookId, title, copyCount, location) {

@@ -7,7 +7,6 @@ import com.bibliotheca.service.impl.BookServiceImpl;
 import com.bibliotheca.web.servlet.BaseServlet;
 
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -23,7 +22,6 @@ import java.util.List;
  * - GET /books/favorites - List favorite books
  * - GET /books/recent   - Recently added books
  */
-@WebServlet(urlPatterns = {"/books", "/books/search", "/books/favorites", "/books/recent"})
 public class BookListServlet extends BaseServlet {
 
     private BookService bookService;

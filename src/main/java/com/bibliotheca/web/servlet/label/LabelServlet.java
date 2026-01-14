@@ -8,7 +8,6 @@ import com.bibliotheca.persistence.dao.mock.MockBookDAO;
 import com.bibliotheca.persistence.dao.mock.MockLabelDAO;
 import com.bibliotheca.web.servlet.BaseServlet;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -22,7 +21,6 @@ import java.util.UUID;
  * Servlet for label management.
  * Handles: /labels, /label/*
  */
-@WebServlet(name = "LabelServlet", urlPatterns = {"/labels", "/label/*"})
 public class LabelServlet extends BaseServlet {
     
     private LabelDAO labelDAO;

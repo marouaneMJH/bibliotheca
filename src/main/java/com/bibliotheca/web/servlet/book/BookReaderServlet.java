@@ -28,7 +28,6 @@ import java.util.UUID;
  * - GET /read/{id}/cover   - Stream cover image
  * - POST /read/{id}/progress - Update reading progress
  */
-@WebServlet(urlPatterns = "/read/*")
 public class BookReaderServlet extends BaseServlet {
 
     private static final int BUFFER_SIZE = 8192;

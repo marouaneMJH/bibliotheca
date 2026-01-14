@@ -5,7 +5,6 @@ import com.bibliotheca.persistence.dao.AuthorDAO;
 import com.bibliotheca.persistence.dao.mock.MockAuthorDAO;
 import com.bibliotheca.web.servlet.BaseServlet;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -16,7 +15,6 @@ import java.util.List;
  * Servlet for listing authors.
  * Handles: /authors
  */
-@WebServlet(name = "AuthorListServlet", urlPatterns = {"/authors"})
 public class AuthorListServlet extends BaseServlet {
     
     private AuthorDAO authorDAO;

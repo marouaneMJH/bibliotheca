@@ -1,9 +1,6 @@
 package com.bibliotheca.web.filter;
 
-import com.bibliotheca.persistence.util.EntityManagerProvider;
-
 import jakarta.servlet.*;
-import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
@@ -14,18 +11,16 @@ import java.io.IOException;
 import java.util.UUID;
 
 /**
- * Filter for managing JPA transactions per request.
- * Also handles request logging and MDC context.
+ * Filter for request logging and MDC context.
+ * MOCK MODE: JPA transaction management disabled.
  */
-@WebFilter(urlPatterns = "/*", filterName = "TransactionFilter")
 public class TransactionFilter implements Filter {
 
     private static final Logger logger = LoggerFactory.getLogger(TransactionFilter.class);
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
-        logger.info("TransactionFilter initialized");
-        EntityManagerProvider.initialize();
+        logger.info("TransactionFilter initialized (MOCK MODE - no database transactions)");
     }
 
     @Override
@@ -44,30 +39,10 @@ public class TransactionFilter implements Filter {
         logger.debug("Request started: {} {}", httpRequest.getMethod(), httpRequest.getRequestURI());
 
         try {
-            // Begin transaction
-            EntityManagerProvider.beginTransaction();
-            
             chain.doFilter(request, response);
-            
-            // Commit if transaction is still active
-            if (EntityManagerProvider.isTransactionActive()) {
-                EntityManagerProvider.commitTransaction();
-            }
-            
-        } catch (Exception e) {
-            // Rollback on any error
-            if (EntityManagerProvider.isTransactionActive()) {
-                logger.warn("Rolling back transaction due to error");
-                EntityManagerProvider.rollbackTransaction();
-            }
-            throw e;
         } finally {
-            // Always close EntityManager
-            EntityManagerProvider.closeEntityManager();
-            
             long duration = System.currentTimeMillis() - startTime;
             logger.debug("Request completed in {}ms", duration);
-            
             MDC.clear();
         }
     }
@@ -75,6 +50,5 @@ public class TransactionFilter implements Filter {
     @Override
     public void destroy() {
         logger.info("TransactionFilter destroyed");
-        EntityManagerProvider.shutdown();
     }
 }

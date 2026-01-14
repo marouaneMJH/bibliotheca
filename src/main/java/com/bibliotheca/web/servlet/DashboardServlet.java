@@ -4,7 +4,6 @@ import com.bibliotheca.domain.entity.Book;
 import com.bibliotheca.persistence.dao.*;
 import com.bibliotheca.persistence.dao.mock.*;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -16,7 +15,6 @@ import java.util.stream.Collectors;
  * Dashboard servlet showing library statistics and recent activity.
  * Handles: /dashboard
  */
-@WebServlet(name = "DashboardServlet", urlPatterns = {"/dashboard"})
 public class DashboardServlet extends BaseServlet {
     
     private BookDAO bookDAO;

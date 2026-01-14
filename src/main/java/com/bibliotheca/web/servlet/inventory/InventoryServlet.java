@@ -5,7 +5,6 @@ import com.bibliotheca.persistence.dao.BookDAO;
 import com.bibliotheca.persistence.dao.mock.MockBookDAO;
 import com.bibliotheca.web.servlet.BaseServlet;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -19,7 +18,6 @@ import java.util.stream.Collectors;
  * Servlet for physical inventory management.
  * Handles: /inventory, /inventory/*
  */
-@WebServlet(name = "InventoryServlet", urlPatterns = {"/inventory", "/inventory/*"})
 public class InventoryServlet extends BaseServlet {
     
     private BookDAO bookDAO;

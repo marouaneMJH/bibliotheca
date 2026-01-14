@@ -102,6 +102,13 @@ public class Author extends BaseEntity {
         this.photoPath = photoPath;
     }
 
+    /**
+     * Alias for photoPath to support JSP views using imageUrl.
+     */
+    public String getImageUrl() {
+        return photoPath;
+    }
+
     public Set<Book> getBooks() {
         return books;
     }

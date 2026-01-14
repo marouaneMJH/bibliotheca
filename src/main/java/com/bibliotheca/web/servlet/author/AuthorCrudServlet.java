@@ -8,7 +8,6 @@ import com.bibliotheca.persistence.dao.mock.MockAuthorDAO;
 import com.bibliotheca.persistence.dao.mock.MockBookDAO;
 import com.bibliotheca.web.servlet.BaseServlet;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -21,7 +20,6 @@ import java.util.UUID;
  * Servlet for author CRUD operations.
  * Handles: /author/*
  */
-@WebServlet(name = "AuthorCrudServlet", urlPatterns = {"/author/*"})
 public class AuthorCrudServlet extends BaseServlet {
     
     private AuthorDAO authorDAO;

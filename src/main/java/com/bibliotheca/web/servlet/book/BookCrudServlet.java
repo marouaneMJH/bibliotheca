@@ -19,7 +19,6 @@ import com.bibliotheca.web.servlet.BaseServlet;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
@@ -42,7 +41,6 @@ import java.util.stream.Collectors;
  * - POST /book/{id}/upload   - Upload book file
  * - POST /book/{id}/cover    - Upload cover image
  */
-@WebServlet(urlPatterns = "/book/*")
 @MultipartConfig(
     fileSizeThreshold = 1024 * 1024,      // 1 MB
     maxFileSize = 100 * 1024 * 1024,      // 100 MB

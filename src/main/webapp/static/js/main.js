@@ -99,7 +99,7 @@
             // Update toggle button icon
             const toggle = document.querySelector(".theme-toggle");
             if (toggle) {
-                toggle.innerHTML = theme === "dark" ? "☀️" : "🌙";
+                toggle.innerHTML = theme === "dark" ? "Light" : "Dark";
                 toggle.setAttribute(
                     "aria-label",
                     `Switch to ${theme === "dark" ? "light" : "dark"} mode`
@@ -395,12 +395,12 @@
         }
 
         const icon = file.type.includes("pdf")
-            ? "📄"
+            ? "PDF"
             : file.type.includes("epub")
-            ? "📚"
+            ? "EPUB"
             : file.type.includes("image")
-            ? "🖼️"
-            : "📁";
+            ? "IMG"
+            : "FILE";
 
         preview.innerHTML = `
             <span class="file-preview-icon">${icon}</span>
@@ -410,7 +410,7 @@
                     file.size
                 )}</div>
             </div>
-            <button type="button" class="file-preview-remove" title="Remove">×</button>
+            <button type="button" class="file-preview-remove" title="Remove">&times;</button>
         `;
 
         preview

@@ -27,8 +27,11 @@
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <h1 class="m-0 mb-2">
-                                <span style="margin-right: 0.5rem;">
-                                    <c:out value="${not empty category.icon ? category.icon : '📁'}" />
+                                <span style="margin-right: 0.5rem; color: var(--navy);">
+                                    <c:choose>
+                                        <c:when test="${not empty category.icon}"><c:out value="${category.icon}" /></c:when>
+                                        <c:otherwise><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></c:otherwise>
+                                    </c:choose>
                                 </span>
                                 <c:out value="${category.name}" />
                             </h1>
@@ -40,10 +43,10 @@
                             </c:if>
 
                             <div class="flex gap-4 mt-4 text-secondary" style="font-size: 0.875rem;">
-                                <span>📚 ${category.books.size()} book<c:if test="${category.books.size() != 1}">s
+                                <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>${category.books.size()} book<c:if test="${category.books.size() != 1}">s
                                     </c:if></span>
                                 <c:if test="${not empty subcategories}">
-                                    <span>📂 ${subcategories.size()} subcategor<c:choose>
+                                    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>${subcategories.size()} subcategor<c:choose>
                                             <c:when test="${subcategories.size() == 1}">y</c:when>
                                             <c:otherwise>ies</c:otherwise>
                                         </c:choose></span>
@@ -53,13 +56,13 @@
 
                         <div class="flex gap-2">
                             <a href="${pageContext.request.contextPath}/category/${category.id}/edit" class="btn">
-                                ✏️ Edit
+                                Edit
                             </a>
                             <form action="${pageContext.request.contextPath}/category/${category.id}/delete"
                                 method="post" style="display: inline;">
                                 <button type="submit" class="btn btn-danger"
                                     data-confirm="Are you sure you want to delete this category?">
-                                    🗑️ Delete
+                                    Delete
                                 </button>
                             </form>
                         </div>
@@ -75,8 +78,11 @@
                         <a href="${pageContext.request.contextPath}/category/${subcat.id}" class="card card-clickable"
                             style="text-decoration: none;">
                             <div class="card-body text-center">
-                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">
-                                    <c:out value="${not empty subcat.icon ? subcat.icon : '📂'}" />
+                                <div style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--navy);">
+                                    <c:choose>
+                                        <c:when test="${not empty subcat.icon}"><c:out value="${subcat.icon}" /></c:when>
+                                        <c:otherwise><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></c:otherwise>
+                                    </c:choose>
                                 </div>
                                 <h4 class="m-0">
                                     <c:out value="${subcat.name}" />
@@ -92,7 +98,7 @@
                     <a href="${pageContext.request.contextPath}/category/new?parentId=${category.id}" class="card"
                         style="text-decoration: none; border-style: dashed;">
                         <div class="card-body text-center text-muted">
-                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">➕</div>
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
                             <span>Add Subcategory</span>
                         </div>
                     </a>
@@ -105,7 +111,7 @@
             <c:choose>
                 <c:when test="${empty books}">
                     <div class="empty-state">
-                        <div class="empty-state-icon">📖</div>
+                        <div class="empty-state-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
                         <h3 class="empty-state-title">No books in this category</h3>
                         <p class="empty-state-text">
                             Add books to this category to see them here.
@@ -127,7 +133,7 @@
                                         </c:when>
                                         <c:otherwise>
                                             <div class="no-cover">
-                                                <span class="no-cover-icon">📖</span>
+                                                <span class="no-cover-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
                                                 <span class="no-cover-title">
                                                     <c:out value="${book.title}" />
                                                 </span>

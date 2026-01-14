@@ -57,7 +57,7 @@
         <body>
             <div class="error-page">
                 <div class="error-content">
-                    <div class="error-illustration">📚</div>
+                    <div class="error-illustration"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
                     <div class="error-code">404</div>
                     <h1 class="error-title">Page Not Found</h1>
                     <p class="error-message">

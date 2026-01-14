@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <persistence-unit name="bibliotheca-pu" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        
+        <!-- Entity Classes -->
+        <class>com.bibliotheca.domain.entity.Book</class>
+        <class>com.bibliotheca.domain.entity.Author</class>
+        <class>com.bibliotheca.domain.entity.Category</class>
+        <class>com.bibliotheca.domain.entity.Label</class>
+        
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        
+        <properties>
+            <!-- Database Connection Properties (HikariCP manages actual connection) -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/bibliotheca"/>
+            <property name="jakarta.persistence.jdbc.user" value="bibliotheca"/>
+            <property name="jakarta.persistence.jdbc.password" value="bibliotheca_secret"/>
+            
+            <!-- Hibernate Settings -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            
+            <!-- Schema Generation - use 'validate' in production -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            
+            <!-- Connection Pool (HikariCP) -->
+            <property name="hibernate.hikari.minimumIdle" value="5"/>
+            <property name="hibernate.hikari.maximumPoolSize" value="20"/>
+            <property name="hibernate.hikari.idleTimeout" value="300000"/>
+            <property name="hibernate.hikari.connectionTimeout" value="20000"/>
+            <property name="hibernate.hikari.maxLifetime" value="1200000"/>
+            
+            <!-- SQL Logging (disable in production) -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.use_sql_comments" value="true"/>
+            
+            <!-- Statistics and Monitoring -->
+            <property name="hibernate.generate_statistics" value="true"/>
+            
+            <!-- Batch Processing for Performance -->
+            <property name="hibernate.jdbc.batch_size" value="25"/>
+            <property name="hibernate.order_inserts" value="true"/>
+            <property name="hibernate.order_updates" value="true"/>
+            <property name="hibernate.jdbc.batch_versioned_data" value="true"/>
+            
+            <!-- Fetch Optimization -->
+            <property name="hibernate.default_batch_fetch_size" value="16"/>
+            <property name="hibernate.max_fetch_depth" value="3"/>
+            
+            <!-- Second Level Cache (optional) -->
+            <property name="hibernate.cache.use_second_level_cache" value="false"/>
+            <property name="hibernate.cache.use_query_cache" value="false"/>
+            
+            <!-- Timezone handling -->
+            <property name="hibernate.jdbc.time_zone" value="UTC"/>
+            
+            <!-- Enhanced identifier generators -->
+            <property name="hibernate.id.new_generator_mappings" value="true"/>
+            
+            <!-- Connection handling -->
+            <property name="hibernate.connection.handling_mode" value="DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

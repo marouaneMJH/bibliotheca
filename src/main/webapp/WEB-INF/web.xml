@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Bibliotheca - Personal Library Management</display-name>
+    <description>
+        Production-grade personal library management web application
+        for organizing, reading, and tracking books.
+    </description>
+
+    <!-- ============================================
+         Context Parameters
+         ============================================ -->
+    
+    <context-param>
+        <param-name>app.name</param-name>
+        <param-value>Bibliotheca</param-value>
+    </context-param>
+    
+    <context-param>
+        <param-name>app.version</param-name>
+        <param-value>1.0.0</param-value>
+    </context-param>
+    
+    <context-param>
+        <param-name>storage.basePath</param-name>
+        <param-value>/var/lib/bibliotheca/storage</param-value>
+    </context-param>
+
+    <!-- ============================================
+         Filters
+         ============================================ -->
+    
+    <!-- Encoding Filter - Must be first -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>com.bibliotheca.web.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- Transaction Filter - JPA transaction management -->
+    <filter>
+        <filter-name>TransactionFilter</filter-name>
+        <filter-class>com.bibliotheca.web.filter.TransactionFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>TransactionFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ============================================
+         Servlets - Books
+         ============================================ -->
+    
+    <servlet>
+        <servlet-name>BookListServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.book.BookListServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookListServlet</servlet-name>
+        <url-pattern>/books</url-pattern>
+        <url-pattern>/books/search</url-pattern>
+        <url-pattern>/books/favorites</url-pattern>
+        <url-pattern>/books/recent</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>BookCrudServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.book.BookCrudServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+        <multipart-config>
+            <max-file-size>104857600</max-file-size>
+            <max-request-size>209715200</max-request-size>
+            <file-size-threshold>1048576</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookCrudServlet</servlet-name>
+        <url-pattern>/book/*</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>BookReaderServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.book.BookReaderServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>BookReaderServlet</servlet-name>
+        <url-pattern>/read/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         Servlets - Authors
+         ============================================ -->
+    
+    <servlet>
+        <servlet-name>AuthorListServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.author.AuthorListServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthorListServlet</servlet-name>
+        <url-pattern>/authors</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>AuthorCrudServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.author.AuthorCrudServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthorCrudServlet</servlet-name>
+        <url-pattern>/author/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         Servlets - Categories
+         ============================================ -->
+    
+    <servlet>
+        <servlet-name>CategoryServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.category.CategoryServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CategoryServlet</servlet-name>
+        <url-pattern>/categories</url-pattern>
+        <url-pattern>/category/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         Servlets - Labels
+         ============================================ -->
+    
+    <servlet>
+        <servlet-name>LabelServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.label.LabelServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LabelServlet</servlet-name>
+        <url-pattern>/labels</url-pattern>
+        <url-pattern>/label/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         Servlets - Inventory
+         ============================================ -->
+    
+    <servlet>
+        <servlet-name>InventoryServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.inventory.InventoryServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>InventoryServlet</servlet-name>
+        <url-pattern>/inventory</url-pattern>
+        <url-pattern>/inventory/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         Servlets - Dashboard
+         ============================================ -->
+    
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>com.bibliotheca.web.servlet.DashboardServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <!-- ============================================
+         Welcome File List
+         ============================================ -->
+    
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ============================================
+         Error Pages
+         ============================================ -->
+    
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error/404.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+
+    <!-- ============================================
+         Session Configuration
+         ============================================ -->
+    
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ============================================
+         MIME Type Mappings
+         ============================================ -->
+    
+    <mime-mapping>
+        <extension>pdf</extension>
+        <mime-type>application/pdf</mime-type>
+    </mime-mapping>
+    
+    <mime-mapping>
+        <extension>epub</extension>
+        <mime-type>application/epub+zip</mime-type>
+    </mime-mapping>
+    
+    <mime-mapping>
+        <extension>woff2</extension>
+        <mime-type>font/woff2</mime-type>
+    </mime-mapping>
+    
+    <mime-mapping>
+        <extension>woff</extension>
+        <mime-type>font/woff</mime-type>
+    </mime-mapping>
+
+    <!-- ============================================
+         Security Constraints (if needed)
+         ============================================ -->
+    
+    <!-- Block direct access to JSP files in WEB-INF -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Protected JSP</web-resource-name>
+            <url-pattern>/WEB-INF/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint/>
+    </security-constraint>
+
+    <!-- ============================================
+         Listeners
+         ============================================ -->
+    
+    <listener>
+        <listener-class>com.bibliotheca.web.listener.AppContextListener</listener-class>
+    </listener>
+
+</web-app>
